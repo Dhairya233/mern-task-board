@@ -169,7 +169,7 @@ I wrote an automated test for each defence below. Run `cd server && npm test` to
 | Information leaks in errors | Unexpected errors return a generic `500`; the stack and connection strings never leave the server | `unexpected errors return a generic 500...` |
 | Clickjacking, MIME sniffing, caching of private data | `helmet` headers, no `X-Powered-By`, `Cache-Control: no-store` on every API response | `responses carry hardening headers and are never cached` |
 | Weak configuration | The server will not start without a `JWT_SECRET` of at least 16 characters | `refuses to start with a weak signing secret` |
-| Vulnerable dependencies | `npm audit` runs in CI and fails the build on high severity; Dependabot opens update PRs; CodeQL scans the code weekly | [CI workflow](.github/workflows/ci.yml) |
+| Vulnerable dependencies | `npm audit` runs in CI and fails the build on high severity; CodeQL scans the code weekly | [CI workflow](.github/workflows/ci.yml) |
 
 The security policy and the known trade-offs are in [`SECURITY.md`](SECURITY.md).
 
@@ -222,7 +222,7 @@ cd client && npm run docs:capture         # terminal 3: needs Chrome or Edge, an
 │   └── test/                    node:test + supertest (+ MongoDB integration tests)
 ├── docs/                        README media
 ├── docker-compose.yml           MongoDB for local development
-└── .github/                     CI, CodeQL, Dependabot
+└── .github/                     CI, CodeQL
 ```
 
 ## Design decisions
